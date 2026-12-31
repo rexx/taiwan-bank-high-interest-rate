@@ -15,6 +15,7 @@ npm install
 npm run dev     # 開發伺服器
 npm run build   # tsc 型別檢查 + vite 打包到 dist/
 npm run preview # 預覽打包結果
+npm test        # 配置演算法單元測試（Vitest）
 ```
 
 不需要任何環境變數或 API key。
@@ -30,7 +31,8 @@ npm run preview # 預覽打包結果
 | `data/banks.ts` | 所有銀行利率資料，網站唯一的資料來源 |
 | `data/README.md` | **資料模型與維護指南——要改利率或新增銀行請先看這份** |
 | `types.ts` | `BankData` / `BankRateInfo` 型別定義 |
-| `App.tsx` | 全部的 UI 與配置演算法 |
+| `App.tsx` | 全部的 UI |
+| `lib/allocate.ts` | 配置演算法（排序、貪婪填額、任務 fallback），測試在 `lib/allocate.test.ts` |
 | `references/` | 每次更新當下的 PTT 原文與規則圖快照 |
 | `public/` | PWA icon 與 manifest |
 

@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { BANKS } from './data/banks';
 import { BankData, BankRateInfo } from './types';
+import { allocate, getRateData as resolveRateData, getTaskNotMetData, sortBanks } from './lib/allocate';
 import { Check, Info, Wallet, UserCheck, ExternalLink, X, Calculator, TrendingUp, Moon, Sun, ShieldCheck, Ban, LayoutGrid, List, ChevronDown, ChevronUp, CheckCircle2, PlusCircle, Coins, Heart, HeartOff, CheckCircle, Hash, BadgeCheck } from 'lucide-react';
 
 const OWNED_KEY = 'taiwan-bank-owned-ids-v2';
@@ -165,18 +166,9 @@ const App: React.FC = () => {
     setTaskNotMetBankCodes(newSet);
   };
 
-  // The task toggle applies to both customer types; each side supplies its own
-  // fallback, and a bank only shows the toggle when its side defines one.
-  const getTaskNotMetData = (bank: BankData, isOwned: boolean) =>
-    isOwned ? bank.oldCustomerTaskNotMet : bank.newCustomerTaskNotMet;
-
-  const getRateData = (bank: BankData, isOwned: boolean): BankRateInfo => {
-    const met = isOwned ? bank.oldCustomer : bank.newCustomer;
-    const notMet = getTaskNotMetData(bank, isOwned);
-    // Only an active bank can carry a task state, so a stale flag on a
-    // deselected bank never leaks into its displayed rate.
-    return isBankActive(bank.code) && taskNotMetBankCodes.has(bank.code) && notMet ? notMet : met;
-  };
+  const selection = { ownedBankCodes, consideringBankCodes, taskNotMetBankCodes };
+  const getRateData = (bank: BankData, isOwned: boolean): BankRateInfo =>
+    resolveRateData(bank, isOwned, selection);
 
   const toggleExpandRow = (id: string) => {
     const newSet = new Set(expandedRows);
@@ -187,48 +179,15 @@ const App: React.FC = () => {
 
   const toggleTheme = () => setIsDarkMode(prev => !prev);
 
-  const sortedBanks = useMemo(() => {
-    return [...BANKS].sort((a, b) => {
-      const aOwned = ownedBankCodes.has(a.code);
-      const aConsidering = consideringBankCodes.has(a.code);
-      const bOwned = ownedBankCodes.has(b.code);
-      const bConsidering = consideringBankCodes.has(b.code);
+  const sortedBanks = useMemo(
+    () => sortBanks(BANKS, selection),
+    [ownedBankCodes, consideringBankCodes, taskNotMetBankCodes],
+  );
 
-      const aPriority = aOwned || aConsidering ? 1 : 0;
-      const bPriority = bOwned || bConsidering ? 1 : 0;
-
-      if (aPriority !== bPriority) return bPriority - aPriority;
-
-      const aRate = getRateData(a, aOwned).rate;
-      const bRate = getRateData(b, bOwned).rate;
-      return bRate - aRate;
-    });
-  }, [ownedBankCodes, consideringBankCodes, taskNotMetBankCodes]);
-
-  const allocation = useMemo(() => {
-    let remaining = totalCash;
-    const result: Record<string, number> = {};
-    let totalInterest = 0;
-
-    for (const bank of sortedBanks) {
-      const isOwned = ownedBankCodes.has(bank.code);
-      const isConsidering = consideringBankCodes.has(bank.code);
-      const isActive = isOwned || isConsidering;
-      
-      if (!isActive || remaining <= 0) {
-        result[bank.id] = 0;
-        continue;
-      }
-
-      const data = getRateData(bank, isOwned);
-      const deposit = Math.min(remaining, data.numericQuota);
-      result[bank.id] = deposit;
-      totalInterest += deposit * (data.rate / 100);
-      remaining -= deposit;
-    }
-
-    return { result, totalInterest, remaining };
-  }, [totalCash, sortedBanks, ownedBankCodes, consideringBankCodes, taskNotMetBankCodes]);
+  const allocation = useMemo(
+    () => allocate(sortedBanks, totalCash, selection),
+    [totalCash, sortedBanks, ownedBankCodes, consideringBankCodes, taskNotMetBankCodes],
+  );
 
   const uniqueBanksForSettings = useMemo(() => {
     const seen = new Set();
