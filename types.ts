@@ -17,5 +17,3 @@ export interface BankData {
   oldCustomer: BankRateInfo;
   oldCustomerTaskNotMet?: BankRateInfo;
 }
-
-export type ViewType = 'combined' | 'newOnly' | 'oldOnly';
