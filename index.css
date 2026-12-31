@@ -23,3 +23,11 @@
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #334155;
 }
+
+@layer base {
+  /* Tailwind v4 preflight dropped the pointer cursor on buttons that
+     v3 (the Play CDN) set by default; restore it. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
