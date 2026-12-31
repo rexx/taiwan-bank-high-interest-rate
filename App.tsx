@@ -292,12 +292,12 @@ const App: React.FC = () => {
       return (
         <div 
           key={bank.id}
-          className={`group relative overflow-hidden bg-white dark:bg-[#0f172a] rounded-[2rem] p-6 shadow-sm border-2 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 ${colors.border} ${isSelectedForDeposit ? 'border-solid shadow-lg shadow-indigo-500/5' : 'border-dashed'}`}
+          className={`group relative overflow-hidden bg-white dark:bg-[#0f172a] rounded-[2rem] p-6 shadow-xs border-2 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 ${colors.border} ${isSelectedForDeposit ? 'border-solid shadow-lg shadow-indigo-500/5' : 'border-dashed'}`}
         >
           <div className="space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center flex-wrap gap-2">
-                <span className={`text-[10px] px-3 py-1 rounded-full font-black tracking-wider shadow-sm ${colors.bg} ${colors.text}`}>
+                <span className={`text-[10px] px-3 py-1 rounded-full font-black tracking-wider shadow-xs ${colors.bg} ${colors.text}`}>
                   {getStatusLabel()}
                 </span>
                 <span className="text-slate-400 dark:text-slate-500 text-[10px] font-mono font-bold px-2">#{bank.code}</span>
@@ -375,7 +375,7 @@ const App: React.FC = () => {
 
             {displayNotes && (
               <div className="text-[11px] text-slate-500 dark:text-slate-400 flex gap-2 items-start leading-relaxed font-medium min-h-[2.5rem]">
-                <Info className="w-4 h-4 flex-shrink-0 text-slate-300 dark:text-slate-600" />
+                <Info className="w-4 h-4 shrink-0 text-slate-300 dark:text-slate-600" />
                 <span>{displayNotes}</span>
               </div>
             )}
@@ -493,8 +493,8 @@ const App: React.FC = () => {
                   </div>
 
                   {displayNotes && (
-                    <div className="p-4 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium shadow-sm flex gap-2">
-                      <Info className="w-4 h-4 flex-shrink-0 text-indigo-400 mt-0.5" />
+                    <div className="p-4 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-medium shadow-xs flex gap-2">
+                      <Info className="w-4 h-4 shrink-0 text-indigo-400 mt-0.5" />
                       <span>{displayNotes}</span>
                     </div>
                   )}
@@ -548,7 +548,7 @@ const App: React.FC = () => {
                還有 {formatToWan(allocation.remaining)} 資金溢出
             </span>
             <span className="text-[10px] text-amber-600/70 dark:text-amber-500/60 font-bold flex items-center justify-center gap-1 mt-1.5 leading-relaxed">
-              <PlusCircle className="w-3 h-3 flex-shrink-0" />
+              <PlusCircle className="w-3 h-3 shrink-0" />
               可點擊 ( <Heart className="w-2.5 h-2.5 inline mx-0.5" /> ) 考慮申辦，或是點擊 ( <CheckCircle className="w-2.5 h-2.5 inline mx-0.5" /> ) 切換為已持有帳戶
             </span>
           </div>
@@ -565,7 +565,7 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 pb-20 font-sans">
-      <header className="bg-gradient-to-r from-indigo-600 to-violet-700 dark:from-slate-900 dark:to-indigo-950 text-white py-4 px-4 sticky top-0 z-40 shadow-lg backdrop-blur-md bg-opacity-95">
+      <header className="bg-gradient-to-r from-indigo-600 to-violet-700 dark:from-slate-900 dark:to-indigo-950 text-white py-4 px-4 sticky top-0 z-40 shadow-lg backdrop-blur-md">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="bg-white/10 p-2 rounded-xl border border-white/20 backdrop-blur-md">
@@ -621,7 +621,7 @@ const App: React.FC = () => {
             <div className="flex flex-row items-center relative z-10 w-full">
               <div className="w-1/2 min-w-0 pr-2">
                 <div className="flex items-center gap-1 text-rose-600 dark:text-rose-400 font-black text-[10px] md:text-xs tracking-widest uppercase mb-0.5 whitespace-nowrap overflow-hidden">
-                  <Coins className="w-3 h-3 flex-shrink-0" />
+                  <Coins className="w-3 h-3 shrink-0" />
                   <span className="truncate">平均每月利息</span>
                 </div>
                 <div className="text-2xl md:text-4xl font-black text-rose-700 dark:text-rose-300 tracking-tighter transition-all truncate">
@@ -631,14 +631,14 @@ const App: React.FC = () => {
 
               <div className="w-1/2 min-w-0 flex flex-col gap-1.5 pl-2">
                 <div className="flex flex-row items-center justify-between gap-1 px-2 py-1.5 md:px-3 md:py-2 bg-transparent rounded-xl md:rounded-2xl border-2 border-slate-300/40 dark:border-slate-700/40 w-full min-w-0">
-                  <span className="text-[9px] md:text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider whitespace-nowrap flex-shrink-0">預估年利息</span>
+                  <span className="text-[9px] md:text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider whitespace-nowrap shrink-0">預估年利息</span>
                   <span className="text-xs md:text-base font-black text-slate-600 dark:text-slate-300 whitespace-nowrap truncate text-right flex-1">
                     {formatCurrency(allocation.totalInterest)}
                   </span>
                 </div>
                 
                 <div className="flex flex-row items-center justify-between gap-1 px-2 py-1.5 md:px-3 md:py-2 bg-transparent rounded-xl md:rounded-2xl border-2 border-slate-300/40 dark:border-slate-700/40 w-full min-w-0">
-                  <span className="text-[9px] md:text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider whitespace-nowrap flex-shrink-0">平均年利率</span>
+                  <span className="text-[9px] md:text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider whitespace-nowrap shrink-0">平均年利率</span>
                   <span className="text-xs md:text-base font-black text-slate-600 dark:text-slate-300 whitespace-nowrap truncate text-right flex-1">
                     {totalCash > 0 ? ((allocation.totalInterest / totalCash) * 100).toFixed(3) : '0.000'}%
                   </span>
@@ -727,7 +727,7 @@ const App: React.FC = () => {
                     onClick={() => toggleBankOwnedByCode(bank.code)}
                     className={`flex items-center justify-between w-full px-4 py-3 rounded-xl border-2 transition-all duration-300 group ${
                       ownedBankCodes.has(bank.code)
-                        ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 shadow-sm'
+                        ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 shadow-xs'
                         : 'bg-white dark:bg-slate-800/50 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-emerald-100 dark:hover:border-emerald-900'
                     }`}
                   >
@@ -737,7 +737,7 @@ const App: React.FC = () => {
                       }`}>
                         {ownedBankCodes.has(bank.code) && <Check className="w-3.5 h-3.5 text-white font-black" />}
                       </div>
-                      <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-500 dark:text-slate-400 tracking-wider">#{bank.code}</span>
+                      <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-sm text-slate-500 dark:text-slate-400 tracking-wider">#{bank.code}</span>
                       <span className="font-black text-sm">{bank.name.replace(/\(級距.\)|\(\d\)/, '').trim()}</span>
                     </span>
                   </button>
@@ -756,7 +756,7 @@ const App: React.FC = () => {
                       return (
                         <div key={`task-status-${bank.code}`} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-amber-100 dark:border-amber-900/40">
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-slate-500 dark:text-slate-400 tracking-wider">#{bank.code}</span>
+                            <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-sm text-slate-500 dark:text-slate-400 tracking-wider">#{bank.code}</span>
                             <span className="font-black text-sm text-slate-700 dark:text-slate-200">{bank.name.replace(/\(級距.\)|\(\d\)/, '').trim()}</span>
                           </div>
                           <div className="flex items-center gap-1.5">

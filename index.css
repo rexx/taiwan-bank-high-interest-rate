@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Dark mode is toggled by a .dark class on <html> (see App.tsx), not by
+   the OS preference, which is Tailwind v4's default dark variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+@layer base {
+  /* Tailwind v4 preflight dropped the pointer cursor on buttons that
+     v3 (the Play CDN) set by default; restore it. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
