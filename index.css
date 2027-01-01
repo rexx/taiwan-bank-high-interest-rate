@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Dark mode is toggled by a .dark class on <html> (see App.tsx), not by
-   the OS preference, which is Tailwind v4's default dark variant. */
+/* Dark mode follows the device: App.tsx mirrors prefers-color-scheme
+   onto a .dark class on <html>, and this variant keys off that class
+   instead of Tailwind v4's default media-query dark variant. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -25,6 +26,11 @@
 }
 
 @layer base {
+  /* Native controls and scrollbars follow the device, like the theme. */
+  :root {
+    color-scheme: light dark;
+  }
+
   /* Tailwind v4 preflight dropped the pointer cursor on buttons that
      v3 (the Play CDN) set by default; restore it. */
   button:not(:disabled) {
