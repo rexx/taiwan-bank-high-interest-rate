@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>銀行高利活存攻略</title>
+    <script>
+      // Apply the theme before first paint: manual choice wins, otherwise
+      // follow the device. Keep in sync with THEME_KEY in App.tsx.
+      (function () {
+        var saved = localStorage.getItem('taiwan-bank-theme-v2');
+        var dark = saved ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      })();
+    </script>
 
     <!-- PWA icons served from this repo public/ dir -->
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">

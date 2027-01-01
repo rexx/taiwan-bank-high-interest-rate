@@ -10,7 +10,10 @@ const CONSIDERING_KEY = 'taiwan-bank-considering-ids-v2';
 // Value is load-bearing: changing it drops every user's saved task state.
 const TASK_NOT_MET_KEY = 'taiwan-bank-old-task-not-met-codes-v1';
 const SETUP_COMPLETED_KEY = 'taiwan-bank-setup-completed';
-const THEME_KEY = 'taiwan-bank-theme';
+// v2: the old key was written on every mount, freezing whatever the device
+// preferred on first visit. Only a manual toggle writes this one; without
+// it the theme follows the device.
+const THEME_KEY = 'taiwan-bank-theme-v2';
 const VIEW_MODE_KEY = 'taiwan-bank-view-mode';
 const TOTAL_CASH_KEY = 'taiwan-bank-total-cash';
 
@@ -54,11 +57,21 @@ const App: React.FC = () => {
     return new Set();
   });
 
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
+  const [themePreference, setThemePreference] = useState<'system' | 'light' | 'dark'>(() => {
     const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme) return savedTheme === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'system';
   });
+  const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+  const isDarkMode = themePreference === 'system' ? systemPrefersDark : themePreference === 'dark';
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => setSystemPrefersDark(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   const [viewMode, setViewMode] = useState<'card' | 'compact'>(() => {
     return (localStorage.getItem(VIEW_MODE_KEY) as 'card' | 'compact') || 'card';
@@ -96,14 +109,16 @@ const App: React.FC = () => {
   }, [totalCash]);
 
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem(THEME_KEY, 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem(THEME_KEY, 'light');
-    }
+    document.documentElement.classList.toggle('dark', isDarkMode);
   }, [isDarkMode]);
+
+  useEffect(() => {
+    if (themePreference === 'system') {
+      localStorage.removeItem(THEME_KEY);
+    } else {
+      localStorage.setItem(THEME_KEY, themePreference);
+    }
+  }, [themePreference]);
 
   useEffect(() => {
     const isSetupCompleted = localStorage.getItem(SETUP_COMPLETED_KEY);
@@ -177,7 +192,7 @@ const App: React.FC = () => {
     setExpandedRows(newSet);
   };
 
-  const toggleTheme = () => setIsDarkMode(prev => !prev);
+  const toggleTheme = () => setThemePreference(isDarkMode ? 'light' : 'dark');
 
   const sortedBanks = useMemo(
     () => sortBanks(BANKS, selection),
