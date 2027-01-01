@@ -105,7 +105,6 @@ const App: React.FC = () => {
     document.documentElement.classList.toggle('dark', isDarkMode);
   }, [isDarkMode]);
 
-
   useEffect(() => {
     const isSetupCompleted = localStorage.getItem(SETUP_COMPLETED_KEY);
     if (!isSetupCompleted) {
@@ -177,7 +176,6 @@ const App: React.FC = () => {
     else newSet.add(id);
     setExpandedRows(newSet);
   };
-
 
   const sortedBanks = useMemo(
     () => sortBanks(BANKS, selection),

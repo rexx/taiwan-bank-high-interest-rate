@@ -3,6 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#4f46e5">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#020617">
+    <style>
+      /* Paint the page background before the CSS bundle arrives, so a
+         slow load does not flash white on dark devices (or dark on
+         light ones). Matches the slate-50 / slate-950 page background. */
+      html { background: #f8fafc; }
+      @media (prefers-color-scheme: dark) {
+        html { background: #020617; }
+      }
+    </style>
     <title>銀行高利活存攻略</title>
     <script>
       // Follow the device theme before first paint, so dark devices do
