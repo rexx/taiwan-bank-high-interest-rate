@@ -3,14 +3,13 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { BANKS } from './data/banks';
 import { BankData, BankRateInfo } from './types';
 import { allocate, getRateData as resolveRateData, getTaskNotMetData, sortBanks } from './lib/allocate';
-import { Check, Info, Wallet, UserCheck, ExternalLink, X, Calculator, TrendingUp, Moon, Sun, ShieldCheck, Ban, LayoutGrid, List, ChevronDown, ChevronUp, CheckCircle2, PlusCircle, Coins, Heart, HeartOff, CheckCircle, Hash, BadgeCheck } from 'lucide-react';
+import { Check, Info, Wallet, UserCheck, ExternalLink, X, Calculator, TrendingUp, ShieldCheck, Ban, LayoutGrid, List, ChevronDown, ChevronUp, CheckCircle2, PlusCircle, Coins, Heart, HeartOff, CheckCircle, Hash, BadgeCheck } from 'lucide-react';
 
 const OWNED_KEY = 'taiwan-bank-owned-ids-v2';
 const CONSIDERING_KEY = 'taiwan-bank-considering-ids-v2';
 // Value is load-bearing: changing it drops every user's saved task state.
 const TASK_NOT_MET_KEY = 'taiwan-bank-old-task-not-met-codes-v1';
 const SETUP_COMPLETED_KEY = 'taiwan-bank-setup-completed';
-const THEME_KEY = 'taiwan-bank-theme';
 const VIEW_MODE_KEY = 'taiwan-bank-view-mode';
 const TOTAL_CASH_KEY = 'taiwan-bank-total-cash';
 
@@ -54,11 +53,18 @@ const App: React.FC = () => {
     return new Set();
   });
 
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    if (savedTheme) return savedTheme === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  // The theme simply follows the device; there is no manual toggle and
+  // nothing is stored.
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(
+    () => window.matchMedia('(prefers-color-scheme: dark)').matches,
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => setIsDarkMode(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
 
   const [viewMode, setViewMode] = useState<'card' | 'compact'>(() => {
     return (localStorage.getItem(VIEW_MODE_KEY) as 'card' | 'compact') || 'card';
@@ -96,14 +102,9 @@ const App: React.FC = () => {
   }, [totalCash]);
 
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem(THEME_KEY, 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem(THEME_KEY, 'light');
-    }
+    document.documentElement.classList.toggle('dark', isDarkMode);
   }, [isDarkMode]);
+
 
   useEffect(() => {
     const isSetupCompleted = localStorage.getItem(SETUP_COMPLETED_KEY);
@@ -177,7 +178,6 @@ const App: React.FC = () => {
     setExpandedRows(newSet);
   };
 
-  const toggleTheme = () => setIsDarkMode(prev => !prev);
 
   const sortedBanks = useMemo(
     () => sortBanks(BANKS, selection),
@@ -536,9 +536,6 @@ const App: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <button onClick={toggleTheme} className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-all text-white border border-white/10">
-              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
             <button 
               onClick={() => setIsSettingsOpen(true)} 
               className="flex items-center gap-2 px-3 py-2 bg-white text-indigo-700 dark:bg-indigo-500 dark:text-white rounded-full font-bold text-xs md:text-sm hover:scale-105 active:scale-95 transition-all shadow-xl shadow-indigo-500/20"
