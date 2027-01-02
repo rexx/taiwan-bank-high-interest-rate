@@ -14,87 +14,81 @@ export const BANKS: BankData[] = [
       notes: '僅限開戶當月21日~次月20日'
     },
     oldCustomer: {
-      rate: 3.0,
-      display: '3.000%',
-      quota: '40萬',
-      numericQuota: 400000,
-      transfers: '10轉/10提',
-      notes: '解任務升級金級會員享 3% (初級會員 1.5%)'
-    },
-    oldCustomerTaskNotMet: {
       rate: 1.5,
       display: '1.500%',
-      quota: '40萬',
-      numericQuota: 400000,
+      quota: '100萬',
+      numericQuota: 1000000,
       transfers: '10轉/10提',
-      notes: '未達任務條件時利率（初級會員）'
+      notes: '舊戶身分即享 1.5%，逾 100 萬依牌告；新戶次月 21 日起轉舊戶'
     }
   },
   // O-Bank runs two stacked campaigns: an inbound-transfer program open to all
-  // customers (2.1% up to 200k, 1.5% from 200k to 1M) and a first-month 12% bonus
-  // capped at 100k for brand-new customers. Splitting on the union of both sets of
-  // tier boundaries lets new and existing customers share one set of rows.
+  // customers (2.25% up to 500k, 1.6% from 500k to 1M, six months from a single
+  // inbound transfer of 50k+) and a first-month tiered bonus for brand-new
+  // customers (10% up to 100k, 3% from 100k to 500k). Splitting on the union of
+  // both sets of tier boundaries lets new and existing customers share one set
+  // of rows.
   {
     id: '048-tier1',
     name: '王道 O-Bank (0~10萬)',
     code: '048',
     newCustomer: {
-      rate: 12.0,
-      display: '12.000%',
+      rate: 10.0,
+      display: '10.000%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '5轉/3提',
-      notes: '新戶好禮 10萬內 12%，為期 1 個月'
+      notes: '新戶好禮 10萬內 10%，為期 1 個月'
     },
     oldCustomer: {
-      rate: 2.1,
-      display: '2.100%',
+      rate: 2.25,
+      display: '2.250%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '5轉/3提',
-      notes: '他轉專案 20萬內 2.1%'
+      notes: '他轉專案 50萬內 2.25%（單筆他行轉入 5 萬以上，享 6 個月）'
     }
   },
   {
     id: '048-tier2',
-    name: '王道 O-Bank (10~20萬)',
+    name: '王道 O-Bank (10~50萬)',
     code: '048',
     newCustomer: {
-      rate: 2.1,
-      display: '2.100%',
-      quota: '10萬',
-      numericQuota: 100000,
+      rate: 3.0,
+      display: '3.000%',
+      quota: '40萬',
+      numericQuota: 400000,
       transfers: '5轉/3提',
-      notes: '他轉專案 20萬內 2.1%；新戶好禮 12% 僅適用前 10 萬'
+      notes: '新戶好禮 10~50萬 3%，為期 1 個月'
     },
     oldCustomer: {
-      rate: 2.1,
-      display: '2.100%',
-      quota: '10萬',
-      numericQuota: 100000,
+      rate: 2.25,
+      display: '2.250%',
+      quota: '40萬',
+      numericQuota: 400000,
       transfers: '5轉/3提',
-      notes: '他轉專案 20萬內 2.1%'
+      notes: '他轉專案 50萬內 2.25%（單筆他行轉入 5 萬以上，享 6 個月）'
     }
   },
   {
     id: '048-tier3',
-    name: '王道 O-Bank (20~100萬)',
+    name: '王道 O-Bank (50~100萬)',
     code: '048',
     newCustomer: {
-      rate: 1.5,
-      display: '1.500%',
-      quota: '80萬',
-      numericQuota: 800000,
+      rate: 1.6,
+      display: '1.600%',
+      quota: '50萬',
+      numericQuota: 500000,
       transfers: '5轉/3提',
-      notes: '他轉專案 20~100萬 1.5%'
+      notes: '他轉專案 50~100萬 1.6%；新戶首月 50 萬以上依牌告'
     },
     oldCustomer: {
-      rate: 1.5,
-      display: '1.500%',
-      quota: '80萬',
-      numericQuota: 800000,
+      rate: 1.6,
+      display: '1.600%',
+      quota: '50萬',
+      numericQuota: 500000,
       transfers: '5轉/3提',
-      notes: '他轉專案 20~100萬 1.5%'
+      notes: '他轉專案 50~100萬 1.6%'
     }
   },
   {
@@ -102,12 +96,12 @@ export const BANKS: BankData[] = [
     name: '凱基 Karry',
     code: '809',
     newCustomer: {
-      rate: 8.8,
-      display: '8.800%',
+      rate: 9.0,
+      display: '9.000%',
       quota: '5萬',
       numericQuota: 50000,
       transfers: '30次(共)',
-      notes: '任務 6 選 1；5萬以上級距為 5~30萬牌告、30~100萬 1.28%、100~200萬 1.78%、200~300萬 1.98%'
+      notes: '任務 6 選 1，優惠最長至 2027/06/29'
     },
     oldCustomer: {
       rate: 0,
@@ -128,7 +122,7 @@ export const BANKS: BankData[] = [
       quota: '20萬',
       numericQuota: 200000,
       transfers: '5轉/5提',
-      notes: '15萬內 1%、15~20萬 8%，開戶成功日起算 180 天'
+      notes: '15萬內 1%、15~20萬 8%，開戶成功日起算 180 天（開戶活動至 2027/01/20）'
     },
     oldCustomer: {
       rate: 0.8,
@@ -165,28 +159,20 @@ export const BANKS: BankData[] = [
     name: '臺灣企銀 Hokii',
     code: '050',
     newCustomer: {
-      rate: 3.0,
-      display: '3.000%',
+      rate: 3.5,
+      display: '3.500%',
       quota: '15萬',
       numericQuota: 150000,
       transfers: '20轉/12提',
-      notes: '解任務最高加碼至 3.0% (基本 2.1% + 任務最高 0.9%)'
-    },
-    newCustomerTaskNotMet: {
-      rate: 2.1,
-      display: '2.100%',
-      quota: '15萬',
-      numericQuota: 150000,
-      transfers: '20轉/12提',
-      notes: '未達任務條件時利率（新戶基本利率）'
+      notes: '全新戶 3.5% 限 2 個月，不疊加任務加碼，期滿後 1.9%'
     },
     oldCustomer: {
-      rate: 2.8,
-      display: '2.800%',
+      rate: 2.9,
+      display: '2.900%',
       quota: '15萬',
       numericQuota: 150000,
       transfers: '20轉/12提',
-      notes: '解任務最高加碼至 2.8% (基本 1.9% + 任務最高 0.9%)'
+      notes: '解任務最高加碼至 2.9% (基本 1.9%，完成 2 項任務 +0.5%、3 項 +1%)'
     },
     oldCustomerTaskNotMet: {
       rate: 1.9,
@@ -202,12 +188,12 @@ export const BANKS: BankData[] = [
     name: '元大鑽金',
     code: '806',
     newCustomer: {
-      rate: 3.0,
-      display: '3.000%',
+      rate: 12.0,
+      display: '12.000%',
       quota: '5萬',
       numericQuota: 50000,
       transfers: '99次(共)',
-      notes: '自開戶完成日起 6 個月，起息點 1 萬元'
+      notes: '自開戶完成日起 1 個月，起息點 1 萬元'
     },
     oldCustomer: {
       rate: 0,
@@ -223,36 +209,36 @@ export const BANKS: BankData[] = [
     name: '陽信 iSunny',
     code: '108',
     newCustomer: {
-      rate: 3.15,
-      display: '3.150%',
-      quota: '10萬',
-      numericQuota: 100000,
-      transfers: '5轉/5提',
-      notes: '解任務最高至 3.15% (基本 1.65% ~ 最高 3.15%)'
-    },
-    newCustomerTaskNotMet: {
-      rate: 1.65,
-      display: '1.650%',
-      quota: '10萬',
-      numericQuota: 100000,
-      transfers: '5轉/5提',
-      notes: '未達加碼任務時利率（牌告 0.65% + 新戶加碼 1%）'
-    },
-    oldCustomer: {
-      rate: 2.15,
-      display: '2.150%',
-      quota: '10~30萬',
+      rate: 3.2,
+      display: '3.200%',
+      quota: '30萬',
       numericQuota: 300000,
       transfers: '5轉/5提',
-      notes: '解任務最高至 2.15% (基本 0.65% ~ 最高 2.15%)'
+      notes: '解任務最高至 3.2% (牌告 0.7% + 新戶加碼 1% + 基礎任務 1% + 進階任務 0.5%)；任務計息額度最高 50 萬'
+    },
+    newCustomerTaskNotMet: {
+      rate: 1.7,
+      display: '1.700%',
+      quota: '30萬',
+      numericQuota: 300000,
+      transfers: '5轉/5提',
+      notes: '未達加碼任務時利率（牌告 0.7% + 新戶加碼 1%，連續 3 個月）'
+    },
+    oldCustomer: {
+      rate: 2.2,
+      display: '2.200%',
+      quota: '10~50萬',
+      numericQuota: 500000,
+      transfers: '5轉/5提',
+      notes: '解任務最高至 2.2% (牌告 0.7% + 基礎任務 1% + 進階任務 0.5%)；計息額度依任務完成數 20~50 萬'
     },
     oldCustomerTaskNotMet: {
-      rate: 0.65,
-      display: '0.650%',
+      rate: 0.7,
+      display: '0.700%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '5轉/5提',
-      notes: '未達任務條件時利率與基本計息額度；額度提升至 30萬 需同時達成台幣與美元月均額'
+      notes: '未達任務條件時利率（牌告利率）'
     }
   },
   {
@@ -260,49 +246,36 @@ export const BANKS: BankData[] = [
     name: '華南 SnY',
     code: '008',
     newCustomer: {
-      rate: 2.3,
-      display: '2.300%',
+      rate: 2.425,
+      display: '2.425%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '20轉/10提',
-      notes: ''
-    },
-    oldCustomer: {
-      rate: 2.3,
-      display: '2.300%',
-      quota: '10萬',
-      numericQuota: 100000,
-      transfers: '20轉/10提',
-      notes: '存款餘額需達 1 萬以上'
-    }
-  },
-  {
-    id: '052',
-    name: '渣打心幸福',
-    code: '052',
-    newCustomer: {
-      rate: 2.5,
-      display: '2.500%',
-      quota: '300萬',
-      numericQuota: 3000000,
-      transfers: '0~100次',
-      notes: '牌告 0.9% + 數位開立 0.2% + 餘額滿 50萬 0.9%，一般最高 2%；優先理財貴賓再加 0.2%~0.5% 至 2.5%'
+      notes: '綁定華南永昌證券交割戶享 2.425%（活儲牌告 + 1.445%）'
     },
     newCustomerTaskNotMet: {
-      rate: 2.0,
-      display: '2.000%',
-      quota: '300萬',
-      numericQuota: 3000000,
-      transfers: '0~100次',
-      notes: '非優先理財貴賓時上限（牌告 0.9% + 數位開立 0.2% + 餘額滿 50萬 0.9%）'
+      rate: 1.925,
+      display: '1.925%',
+      quota: '10萬',
+      numericQuota: 100000,
+      transfers: '20轉/10提',
+      notes: '未綁證券交割戶時利率（活儲牌告 + 0.945%）'
     },
     oldCustomer: {
-      rate: 0.9,
-      display: '0.900%',
-      quota: '不限',
-      numericQuota: Infinity,
-      transfers: '0~100次',
-      notes: '加碼為數位新戶限定；舊戶依心幸福牌告 0.625%~0.9% 計息（依當月新匯入資金）'
+      rate: 2.425,
+      display: '2.425%',
+      quota: '10萬',
+      numericQuota: 100000,
+      transfers: '20轉/10提',
+      notes: '綁定華南永昌證券交割戶享 2.425%（活儲牌告 + 1.445%）'
+    },
+    oldCustomerTaskNotMet: {
+      rate: 1.925,
+      display: '1.925%',
+      quota: '10萬',
+      numericQuota: 100000,
+      transfers: '20轉/10提',
+      notes: '未綁證券交割戶時利率（活儲牌告 + 0.945%）'
     }
   },
   // The 300k cap is conditional: the base cap is 200k, raised to 300k the month
@@ -314,32 +287,32 @@ export const BANKS: BankData[] = [
     name: '上海 Cloud Bank',
     code: '011',
     newCustomer: {
-      rate: 2.085,
-      display: '2.085%',
+      rate: 2.21,
+      display: '2.210%',
       quota: '30萬',
       numericQuota: 300000,
       transfers: '10~15次',
       notes: '牌告 + 0.36%；開戶當月限額 20萬，解加碼條件次月起 30萬。跨轉提 15 次需小小兵 Debit 卡前月消費滿 5 千，否則 10 次'
     },
     newCustomerTaskNotMet: {
-      rate: 2.085,
-      display: '2.085%',
+      rate: 2.21,
+      display: '2.210%',
       quota: '20萬',
       numericQuota: 200000,
       transfers: '10次(共)',
       notes: '未達加碼條件時基本限額（牌告 + 0.36%）'
     },
     oldCustomer: {
-      rate: 2.085,
-      display: '2.085%',
+      rate: 2.21,
+      display: '2.210%',
       quota: '30萬',
       numericQuota: 300000,
       transfers: '10~15次',
       notes: '牌告 + 0.36%；已達加碼條件（登入網銀/APP ＋ 信用卡代扣繳或美金餘額 ≧ USD 1,000）'
     },
     oldCustomerTaskNotMet: {
-      rate: 2.085,
-      display: '2.085%',
+      rate: 2.21,
+      display: '2.210%',
       quota: '20萬',
       numericQuota: 200000,
       transfers: '10次(共)',
@@ -351,16 +324,16 @@ export const BANKS: BankData[] = [
     name: '台銀',
     code: '004',
     newCustomer: {
-      rate: 2.075,
-      display: '2.075%',
+      rate: 2.2,
+      display: '2.200%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '10轉/10提',
       notes: '網銀 99 轉'
     },
     oldCustomer: {
-      rate: 2.075,
-      display: '2.075%',
+      rate: 2.2,
+      display: '2.200%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '10轉/10提',
@@ -374,16 +347,16 @@ export const BANKS: BankData[] = [
     newCustomer: {
       rate: 2.0,
       display: '2.000%',
-      quota: '12萬',
-      numericQuota: 120000,
+      quota: '15萬',
+      numericQuota: 150000,
       transfers: '10轉/10提',
       notes: ''
     },
     oldCustomer: {
       rate: 2.0,
       display: '2.000%',
-      quota: '12萬',
-      numericQuota: 120000,
+      quota: '15萬',
+      numericQuota: 150000,
       transfers: '10轉/10提',
       notes: ''
     }
@@ -393,20 +366,20 @@ export const BANKS: BankData[] = [
     name: '土銀',
     code: '005',
     newCustomer: {
-      rate: 1.94,
-      display: '1.940%',
+      rate: 2.215,
+      display: '2.215%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '10轉/5提',
-      notes: '牌告 + 0.215%'
+      notes: '牌告 + 0.375%'
     },
     oldCustomer: {
-      rate: 1.94,
-      display: '1.940%',
+      rate: 2.115,
+      display: '2.115%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '10轉/5提',
-      notes: '牌告 + 0.215%'
+      notes: '牌告 + 0.275%'
     }
   },
   {
@@ -414,20 +387,20 @@ export const BANKS: BankData[] = [
     name: '將來銀行',
     code: '823',
     newCustomer: {
-      rate: 1.3,
-      display: '1.300%',
-      quota: '不限',
-      numericQuota: Infinity,
-      transfers: '66轉/6提',
-      notes: '基本牌告'
+      rate: 2.069,
+      display: '2.069%',
+      quota: '200萬',
+      numericQuota: 2000000,
+      transfers: '50轉/5提',
+      notes: '解任務次月起 5~200萬享 2.1%、5萬內 0.875%（200萬攤算約 2.069%），逾 200 萬為 1.6%'
     },
     oldCustomer: {
-      rate: 2.0,
-      display: '2.000%',
-      quota: '20萬',
-      numericQuota: 200000,
+      rate: 2.069,
+      display: '2.069%',
+      quota: '200萬',
+      numericQuota: 2000000,
       transfers: '50轉/5提',
-      notes: '解任務 5~20萬享 2%，逾 20 萬為 1.6%'
+      notes: '解任務次月起 5~200萬享 2.1%、5萬內 0.875%（200萬攤算約 2.069%），逾 200 萬為 1.6%'
     }
   },
   {
@@ -435,20 +408,20 @@ export const BANKS: BankData[] = [
     name: '樂天',
     code: '826',
     newCustomer: {
-      rate: 2.8,
-      display: '2.800%',
-      quota: '5萬',
-      numericQuota: 50000,
+      rate: 10.0,
+      display: '10.000%',
+      quota: '1萬',
+      numericQuota: 10000,
       transfers: '15~20次',
-      notes: '開戶次日至次月底'
+      notes: '開戶次日至次月底：1萬內 10%、1~5萬 2.8%、逾 5 萬 1.6%'
     },
     oldCustomer: {
-      rate: 1.5,
-      display: '1.500%',
+      rate: 1.6,
+      display: '1.600%',
       quota: '無上限',
       numericQuota: Infinity,
       transfers: '5~20次',
-      notes: '要解任務'
+      notes: '要解任務（連結帳戶付款 5 次等），次月享 1.6%'
     }
   },
   {
@@ -498,12 +471,12 @@ export const BANKS: BankData[] = [
     name: '遠東 Bankee',
     code: '805',
     newCustomer: {
-      rate: 2.6,
-      display: '2.600%',
+      rate: 3.435,
+      display: '3.435%',
       quota: '5萬',
       numericQuota: 50000,
       transfers: '6轉/6提',
-      notes: '必須以推薦碼開戶'
+      notes: '必須以推薦碼開戶，享 3.435% 6 個月（基本 1.435% 無上限）'
     },
     oldCustomer: {
       rate: 1.435,
@@ -511,7 +484,7 @@ export const BANKS: BankData[] = [
       quota: '無上限',
       numericQuota: Infinity,
       transfers: '6轉/6提',
-      notes: '成功邀請一人可享 2.6%'
+      notes: '成功邀請一人可享 3.435% 6 個月（額度 5 萬）'
     }
   },
   {
@@ -540,16 +513,16 @@ export const BANKS: BankData[] = [
     name: '兆豐 MegaLite',
     code: '017',
     newCustomer: {
-      rate: 1.2,
-      display: '1.200%',
+      rate: 1.325,
+      display: '1.325%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '10轉/10提',
       notes: '活儲機動 + 0.395%'
     },
     oldCustomer: {
-      rate: 1.2,
-      display: '1.200%',
+      rate: 1.325,
+      display: '1.325%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '10轉/10提',
@@ -587,15 +560,15 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '30轉/30提',
-      notes: '共計 2 個月'
+      notes: '開戶次月 1 日起共計 3 個月'
     },
     oldCustomer: {
-      rate: 1.64,
-      display: '1.640%',
+      rate: 1.641,
+      display: '1.641%',
       quota: '10萬',
       numericQuota: 100000,
       transfers: '30轉/30提',
-      notes: '大柴任務最高 1.64% (0.9% ~ 1.64%)'
+      notes: '大柴任務 10萬內 4%（需台幣月均餘額 40 萬 + 任務 5 選 3，攤算約 1.641%）；小柴 2%'
     },
     oldCustomerTaskNotMet: {
       rate: 0.905,
@@ -603,7 +576,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '30轉/30提',
-      notes: '未達分級任務時利率（基本優惠）'
+      notes: '未達分級任務時利率（基本優惠，牌告 + 0.05%）'
     }
   }
 ];

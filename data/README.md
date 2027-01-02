@@ -4,7 +4,7 @@
 
 ## 資料來源
 
-PTT Bank_Service 板的年度總整理文：<https://www.ptt.cc/bbs/Bank_Service/M.1767533701.A.974.html>
+PTT Bank_Service 板的年度總整理文：<https://www.ptt.cc/bbs/Bank_Service/M.1798806251.A.AC3.html>
 
 原文會持續被原作者編輯（多半是半年一次的活動換檔）。`references/` 保留了每次更新當下的快照：
 
