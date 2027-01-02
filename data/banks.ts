@@ -37,7 +37,7 @@ export const BANKS: BankData[] = [
       display: '10.000%',
       quota: '10萬',
       numericQuota: 100000,
-      transfers: '5轉/3提',
+      transfers: '10轉/3提',
       notes: '新戶好禮 10萬內 10%，為期 1 個月'
     },
     oldCustomer: {
@@ -45,7 +45,7 @@ export const BANKS: BankData[] = [
       display: '2.250%',
       quota: '10萬',
       numericQuota: 100000,
-      transfers: '5轉/3提',
+      transfers: '10轉/3提',
       notes: '他轉專案 50萬內 2.25%（單筆他行轉入 5 萬以上，享 6 個月）'
     }
   },
@@ -58,7 +58,7 @@ export const BANKS: BankData[] = [
       display: '3.000%',
       quota: '40萬',
       numericQuota: 400000,
-      transfers: '5轉/3提',
+      transfers: '10轉/3提',
       notes: '新戶好禮 10~50萬 3%，為期 1 個月'
     },
     oldCustomer: {
@@ -66,7 +66,7 @@ export const BANKS: BankData[] = [
       display: '2.250%',
       quota: '40萬',
       numericQuota: 400000,
-      transfers: '5轉/3提',
+      transfers: '10轉/3提',
       notes: '他轉專案 50萬內 2.25%（單筆他行轉入 5 萬以上，享 6 個月）'
     }
   },
@@ -79,7 +79,7 @@ export const BANKS: BankData[] = [
       display: '1.600%',
       quota: '50萬',
       numericQuota: 500000,
-      transfers: '5轉/3提',
+      transfers: '10轉/3提',
       notes: '他轉專案 50~100萬 1.6%；新戶首月 50 萬以上依牌告'
     },
     oldCustomer: {
@@ -87,7 +87,7 @@ export const BANKS: BankData[] = [
       display: '1.600%',
       quota: '50萬',
       numericQuota: 500000,
-      transfers: '5轉/3提',
+      transfers: '10轉/3提',
       notes: '他轉專案 50~100萬 1.6%'
     }
   },
@@ -200,8 +200,8 @@ export const BANKS: BankData[] = [
       display: '無優惠',
       quota: '—',
       numericQuota: 0,
-      transfers: '2轉',
-      notes: '無舊戶優惠利率，依活儲牌告計息；每月登入禮 2 次免跨行轉帳'
+      transfers: '99次(共)',
+      notes: '無舊戶優惠利率，依活儲牌告計息；跨轉跨提每月共 99 次免手續費（登入禮另計）'
     }
   },
   {
@@ -214,7 +214,7 @@ export const BANKS: BankData[] = [
       quota: '30萬',
       numericQuota: 300000,
       transfers: '5轉/5提',
-      notes: '解任務最高至 3.2% (牌告 0.7% + 新戶加碼 1% + 基礎任務 1% + 進階任務 0.5%)；任務計息額度最高 50 萬'
+      notes: '解任務最高至 3.2% (牌告 0.7% + 新戶加碼 1% + 基礎任務 1% + 進階任務 0.5%)，新戶加碼限 30 萬內；任務加碼額度最高 50 萬，30 萬以上部分最高 2.2%'
     },
     newCustomerTaskNotMet: {
       rate: 1.7,
@@ -251,7 +251,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '20轉/10提',
-      notes: '綁定華南永昌證券交割戶享 2.425%（活儲牌告 + 1.445%）'
+      notes: '綁定華南永昌證券交割戶享 2.425%（活儲牌告 + 1.445%）；跨轉 20 次需前月平均餘額達 10 萬，未達 5轉/5提'
     },
     newCustomerTaskNotMet: {
       rate: 1.925,
@@ -259,7 +259,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '20轉/10提',
-      notes: '未綁證券交割戶時利率（活儲牌告 + 0.945%）'
+      notes: '未綁證券交割戶時利率（活儲牌告 + 0.945%）；跨轉 20 次需前月平均餘額達 10 萬，未達 5轉/5提'
     },
     oldCustomer: {
       rate: 2.425,
@@ -267,7 +267,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '20轉/10提',
-      notes: '綁定華南永昌證券交割戶享 2.425%（活儲牌告 + 1.445%）'
+      notes: '綁定華南永昌證券交割戶享 2.425%（活儲牌告 + 1.445%）；跨轉 20 次需前月平均餘額達 10 萬，未達 5轉/5提'
     },
     oldCustomerTaskNotMet: {
       rate: 1.925,
@@ -275,7 +275,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '20轉/10提',
-      notes: '未綁證券交割戶時利率（活儲牌告 + 0.945%）'
+      notes: '未綁證券交割戶時利率（活儲牌告 + 0.945%）；跨轉 20 次需前月平均餘額達 10 萬，未達 5轉/5提'
     }
   },
   // The 300k cap is conditional: the base cap is 200k, raised to 300k the month
@@ -394,6 +394,14 @@ export const BANKS: BankData[] = [
       transfers: '50轉/5提',
       notes: '解任務次月起 5~200萬享 2.1%、5萬內 0.875%（200萬攤算約 2.069%），逾 200 萬為 1.6%'
     },
+    newCustomerTaskNotMet: {
+      rate: 1.582,
+      display: '1.582%',
+      quota: '200萬',
+      numericQuota: 2000000,
+      transfers: '50轉/5提',
+      notes: '未解任務時 5~200萬享 1.6%、5萬內 0.875%（200萬攤算約 1.582%）'
+    },
     oldCustomer: {
       rate: 2.069,
       display: '2.069%',
@@ -401,6 +409,14 @@ export const BANKS: BankData[] = [
       numericQuota: 2000000,
       transfers: '50轉/5提',
       notes: '解任務次月起 5~200萬享 2.1%、5萬內 0.875%（200萬攤算約 2.069%），逾 200 萬為 1.6%'
+    },
+    oldCustomerTaskNotMet: {
+      rate: 1.582,
+      display: '1.582%',
+      quota: '200萬',
+      numericQuota: 2000000,
+      transfers: '50轉/5提',
+      notes: '未解任務時 5~200萬享 1.6%、5萬內 0.875%（200萬攤算約 1.582%）'
     }
   },
   {
@@ -560,7 +576,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '30轉/30提',
-      notes: '開戶次月 1 日起共計 3 個月'
+      notes: '開戶次月 1 日起共計 3 個月（2027 辦法未公告，沿用 2026 條款）'
     },
     oldCustomer: {
       rate: 1.641,
@@ -568,7 +584,7 @@ export const BANKS: BankData[] = [
       quota: '10萬',
       numericQuota: 100000,
       transfers: '30轉/30提',
-      notes: '大柴任務 10萬內 4%（需台幣月均餘額 40 萬 + 任務 5 選 3，攤算約 1.641%）；小柴 2%'
+      notes: '大柴任務 10萬內 4%（需台幣月均餘額 40 萬 + 任務 5 選 3，攤算約 1.641%）；小柴 2%（2027 辦法未公告，沿用 2026 條款）'
     },
     oldCustomerTaskNotMet: {
       rate: 0.905,
