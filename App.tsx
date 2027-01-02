@@ -314,7 +314,7 @@ const App: React.FC = () => {
             <h3 className="min-h-[2.75rem] md:min-h-[3rem]">
               <span className="block text-xl md:text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight leading-7 md:leading-8">{bankTitle}</span>
               {bankTier && (
-                <span className="block text-xs font-black text-slate-400 dark:text-slate-500 tracking-wider leading-4">{bankTier}</span>
+                <span className="block text-xs font-black text-slate-500 dark:text-slate-400 tracking-wider leading-4">{bankTier}</span>
               )}
             </h3>
 
@@ -414,7 +414,7 @@ const App: React.FC = () => {
             <div className="flex flex-col min-w-0">
               <span className="text-xs truncate font-black text-slate-800 dark:text-slate-100">{bankTitle}</span>
               {bankTier && (
-                <span className="text-[10px] truncate font-black text-slate-400 dark:text-slate-500 tracking-wider">{bankTier}</span>
+                <span className="text-[10px] truncate font-black text-slate-500 dark:text-slate-400 tracking-wider">{bankTier}</span>
               )}
             </div>
           </td>
