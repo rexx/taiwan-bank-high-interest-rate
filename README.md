@@ -4,7 +4,7 @@
 
 線上版：<https://rexx.github.io/taiwan-bank-high-interest-rate/>
 
-資料來源是 PTT Bank_Service 板的年度總整理文：<https://www.ptt.cc/bbs/Bank_Service/M.1767533701.A.974.html>
+資料來源是 PTT Bank_Service 板的年度總整理文：<https://www.ptt.cc/bbs/Bank_Service/M.1798806251.A.AC3.html>
 
 ## 本地開發
 

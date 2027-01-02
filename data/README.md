@@ -103,6 +103,6 @@ interface BankData {
 1. 抓原文與圖：`curl -H 'Cookie: over18=1' <PTT 網址>`，圖片網址在內文裡
 2. 把新的內文與圖覆蓋到 `references/`，`diff` 舊版找出哪些銀行真的有變
 3. 依 diff 改 `banks.ts`；只有懶人包表格變、內文沒變的地方要回頭確認是哪一邊過期
-4. 更新 `App.tsx` footer 的「更新：YYYY/MM/DD」為原文最後編輯日（`※ 編輯:` 那行）
+4. 更新 `App.tsx` footer：**「更新：YYYY/MM/DD」改為原文最後編輯日（`※ 編輯:` 那行），「來源：PTT」連結改為新文章網址**——日期和連結兩個都要換（2027 年更新時就漏了連結）。`README.md` 與本文件「資料來源」的文章連結一併換
 5. `npm run build` 確認過關
 6. 推上 `main`，GitHub Actions 會自動部署
