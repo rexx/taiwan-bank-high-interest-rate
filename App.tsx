@@ -761,7 +761,7 @@ const App: React.FC = () => {
 
       <footer className="mt-12 text-center text-slate-400 dark:text-slate-600 text-[10px] pb-10 space-y-3 px-6 transition-colors">
         <div className="flex items-center justify-center gap-3 flex-wrap">
-          <a href="https://www.ptt.cc/bbs/Bank_Service/M.1767533701.A.974.html" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-black text-indigo-400 dark:text-indigo-600 hover:text-indigo-700 transition-colors uppercase tracking-widest">
+          <a href="https://www.ptt.cc/bbs/Bank_Service/M.1798806251.A.AC3.html" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 font-black text-indigo-400 dark:text-indigo-600 hover:text-indigo-700 transition-colors uppercase tracking-widest">
             來源：PTT <ExternalLink className="w-3 h-3" />
           </a>
           <span className="opacity-20">/</span>
