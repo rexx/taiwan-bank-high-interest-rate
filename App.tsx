@@ -16,6 +16,15 @@ const TOTAL_CASH_KEY = 'taiwan-bank-total-cash';
 const DEFAULT_BANK_CODES = ['812', '017', '807', '048', '004']; // 台新, 兆豐, 永豐, 王道, 台銀
 const DEFAULT_CASH = 1000000;
 
+// Tier rows carry the band in the name, e.g. "王道 O-Bank (0~10萬)".
+// Split only a trailing parenthesised part so titles can show the bank
+// name and the tier band on separate lines.
+const splitBankName = (name: string): { title: string; tier: string | null } => {
+  const match = name.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  if (!match || !match[1].trim()) return { title: name, tier: null };
+  return { title: match[1].trim(), tier: match[2].trim() };
+};
+
 const App: React.FC = () => {
   const [ownedBankCodes, setOwnedBankCodes] = useState<Set<string>>(() => {
     const saved = localStorage.getItem(OWNED_KEY);
@@ -244,6 +253,7 @@ const App: React.FC = () => {
     };
 
     const colors = getStatusColors();
+    const { title: bankTitle, tier: bankTier } = splitBankName(bank.name);
 
     if (viewMode === 'card') {
       return (
@@ -300,7 +310,13 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            <h3 className="text-xl md:text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight">{bank.name}</h3>
+            {/* Fixed two-line height so tier and non-tier cards align. */}
+            <h3 className="min-h-[2.75rem] md:min-h-[3rem]">
+              <span className="block text-xl md:text-2xl font-black text-slate-800 dark:text-slate-100 tracking-tight leading-7 md:leading-8">{bankTitle}</span>
+              {bankTier && (
+                <span className="block text-xs font-black text-slate-500 dark:text-slate-400 tracking-wider leading-4">{bankTier}</span>
+              )}
+            </h3>
 
             <div className="grid grid-cols-3 gap-2">
               <div className="flex flex-col">
@@ -395,8 +411,11 @@ const App: React.FC = () => {
              </div>
           </td>
           <td className="px-2 py-3">
-            <div className="flex items-center truncate">
-              <span className={`text-xs truncate font-black text-slate-800 dark:text-slate-100`}>{bank.name}</span>
+            <div className="flex flex-col min-w-0">
+              <span className="text-xs truncate font-black text-slate-800 dark:text-slate-100">{bankTitle}</span>
+              {bankTier && (
+                <span className="text-[10px] truncate font-black text-slate-500 dark:text-slate-400 tracking-wider">{bankTier}</span>
+              )}
             </div>
           </td>
           <td className={`px-2 py-3 text-right font-black text-xs whitespace-nowrap ${
@@ -692,7 +711,7 @@ const App: React.FC = () => {
                         {ownedBankCodes.has(bank.code) && <Check className="w-3.5 h-3.5 text-white font-black" />}
                       </div>
                       <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-sm text-slate-500 dark:text-slate-400 tracking-wider">#{bank.code}</span>
-                      <span className="font-black text-sm">{bank.name.replace(/\(級距.\)|\(\d\)/, '').trim()}</span>
+                      <span className="font-black text-sm">{splitBankName(bank.name).title}</span>
                     </span>
                   </button>
                 ))}
@@ -711,7 +730,7 @@ const App: React.FC = () => {
                         <div key={`task-status-${bank.code}`} className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/80 dark:bg-slate-900/60 border border-amber-100 dark:border-amber-900/40">
                           <div className="flex items-center gap-2">
                             <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded-sm text-slate-500 dark:text-slate-400 tracking-wider">#{bank.code}</span>
-                            <span className="font-black text-sm text-slate-700 dark:text-slate-200">{bank.name.replace(/\(級距.\)|\(\d\)/, '').trim()}</span>
+                            <span className="font-black text-sm text-slate-700 dark:text-slate-200">{splitBankName(bank.name).title}</span>
                           </div>
                           <div className="flex items-center gap-1.5">
                             <button
