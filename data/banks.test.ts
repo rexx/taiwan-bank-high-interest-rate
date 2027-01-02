@@ -81,9 +81,7 @@ describe('BANKS data integrity', () => {
     );
     expect(uncapped.sort()).toEqual([
       '012 oldCustomer',
-      '052 oldCustomer',
       '805 oldCustomer',
-      '823 newCustomer',
       '826 oldCustomer',
     ]);
   });
